@@ -27,13 +27,13 @@ def add_sample_data():
             
             # Add type cultures
             type_cultures = [
-                TypeCulture(nom_fr="Blé", nom_ar="قمح", categorie_id=1),
-                TypeCulture(nom_fr="Orge", nom_ar="شعير", categorie_id=1),
-                TypeCulture(nom_fr="Tomates", nom_ar="طماطم", categorie_id=2),
-                TypeCulture(nom_fr="Carottes", nom_ar="جزر", categorie_id=2),
-                TypeCulture(nom_fr="Pommes", nom_ar="تفاح", categorie_id=3),
-                TypeCulture(nom_fr="Oranges", nom_ar="برتقال", categorie_id=3),
-                TypeCulture(nom_fr="Luzerne", nom_ar="برسيم", categorie_id=4)
+                TypeCulture(nom_fr="Blé", nom_ar="قمح", categorie_culture_id=1),
+                TypeCulture(nom_fr="Orge", nom_ar="شعير", categorie_culture_id=1),
+                TypeCulture(nom_fr="Tomates", nom_ar="طماطم", categorie_culture_id=2),
+                TypeCulture(nom_fr="Carottes", nom_ar="جزر", categorie_culture_id=2),
+                TypeCulture(nom_fr="Pommes", nom_ar="تفاح", categorie_culture_id=3),
+                TypeCulture(nom_fr="Oranges", nom_ar="برتقال", categorie_culture_id=3),
+                TypeCulture(nom_fr="Luzerne", nom_ar="برسيم", categorie_culture_id=4)
             ]
             
             for tc in type_cultures:

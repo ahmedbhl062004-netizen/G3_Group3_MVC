@@ -16,7 +16,7 @@ class TypeCulture(Base):
     __tablename__ = "type_culture"
     
     id = Column(Integer, primary_key=True, index=True)
-    categorie_id = Column(Integer, ForeignKey("categorie_culture.id"), nullable=False)
+    categorie_culture_id = Column(Integer, ForeignKey("categorie_culture.id"), nullable=False)
     nom_fr = Column(String(150), nullable=False)
     nom_ar = Column(String(150))
     

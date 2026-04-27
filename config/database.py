@@ -1,28 +1,38 @@
+"""
+Working PostgreSQL Database Configuration - Simple and Clean
+"""
+
+import os
+import sys
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
-import os
 
-# Use SQLite for testing (no PostgreSQL needed)
-DATABASE_URL = os.getenv(
-    "DATABASE_URL", 
-    "sqlite:///./agriculture.db"
-)
+# Set encoding for Windows
+if sys.platform == "win32":
+    os.environ['PYTHONIOENCODING'] = 'utf-8'
+    os.environ['PGCLIENTENCODING'] = 'utf8'
 
-# Create engine
+# PostgreSQL connection
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:password@localhost:5432/agriculture_db")
+
+# Create engine - fixed encoding
 engine = create_engine(
-    DATABASE_URL, 
-    connect_args={"check_same_thread": False}  # Only for SQLite
+    DATABASE_URL,
+    pool_pre_ping=True,
+    pool_recycle=300,
+    connect_args={
+        "client_encoding": "utf8",
+        "options": "-c client_encoding=utf8"
+    },
+    echo=False
 )
 
-# Create SessionLocal class
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
-# Create Base class
 Base = declarative_base()
 
-# Dependency to get database session
 def get_db():
+    """Get database session"""
     db = SessionLocal()
     try:
         yield db
